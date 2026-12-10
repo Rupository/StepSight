@@ -10,9 +10,9 @@ LABELS = {
     "OPEN" : "An outdoor space with buildings and trees",
     "CORRIDOR" : "An hallway or corridor with walls",
     "PATH": "An outdoor road or path",
-    "STAIRS" : "A set of stairs with one or more distinct steps",
+    "STAIRS" : "A set of one or more distinct stairs",
     "LIFT" : "An elevator or lift lobby with buttons or silver doors",
-    #"OTHER": "Does not fit any of the listed categories"
+    "OTHER": "Does not fit any of the listed categories"
 
 }
 

@@ -24,7 +24,7 @@ def initialize():
     time.sleep(1)
 
     subprocess.Popen(
-        'llama serve -m d1-omni-600M-Q8_0.gguf --mmproj mmproj-d1-omni-600M-Q8_0.gguf --threads 4 --image-max-tokens 1024 -b 4096 -ub 4096 --port 9931',
+        'llama serve -m d1-omni-600M-Q8_0.gguf --mmproj mmproj-d1-omni-600M-Q8_0.gguf --threads 4 --image-max-tokens 256 -b 1024 -ub 512 --port 9931',
         shell=True
     )
     while True:
@@ -43,6 +43,10 @@ def read_pressure():
     )
     data = json.loads(result.stdout)
     return float(data["lps22hh Pressure Sensor Non-wakeup"]["values"][0])
+
+def vibrate():
+    for _ in range(3):
+        subprocess.run(['termux-vibrate', '-d', '600'])
 
 def take_snapshot():
     subprocess.run(['termux-camera-photo', '-c', '0', 'curr_snap.jpeg'])

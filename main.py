@@ -8,9 +8,8 @@ p_prev = p_curr
 
 
 def stepsight_flow():
-    global label_prev
-    global z_changing
-    
+    global label_prev, z_changing
+
     take_snapshot()
     label = get_label()
 

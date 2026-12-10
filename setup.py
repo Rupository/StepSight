@@ -45,7 +45,6 @@ def read_pressure():
     return float(data["lps22hh Pressure Sensor Non-wakeup"]["values"][0])
 
 def take_snapshot():
-    subprocess.run(['cp', 'curr_snap.jpeg'])
     subprocess.run(['termux-camera-photo', '-c', '0', 'curr_snap.jpeg'])
     print()
     print("Took snapshot.")

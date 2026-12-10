@@ -46,9 +46,11 @@ def read_pressure():
 
 def vibrate_beep():
     for _ in range(3):
-        subprocess.Popen(['termux-vibrate', '-d', '600'])
-    for _ in range(3):
-        subprocess.Popen(['termux-media-player', 'play', 'beep.mp3'])
+        vib = subprocess.Popen(['termux-vibrate', '-d', '1000'])
+        snd = subprocess.Popen(['termux-media-player', 'play', 'beep.mp3'])
+        vib.wait()
+        snd.wait()
+        time.sleep(0.2)
 
 def take_snapshot():
     subprocess.run(['termux-camera-photo', '-c', '0', 'curr_snap.jpeg'])

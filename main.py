@@ -1,4 +1,4 @@
-from setup import initialize, take_snapshot, read_aloud, read_pressure
+from setup import initialize, take_snapshot, read_aloud, read_pressure, vibrate_beep
 from inference import get_label
 
 messages = {
@@ -49,6 +49,7 @@ def stepsight_flow():
     
 
 if __name__ == "__main__":
-    initialize()
+    '''initialize()
     while True:
-        stepsight_flow()
+        stepsight_flow()'''
+    vibrate_beep()

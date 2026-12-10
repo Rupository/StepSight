@@ -6,13 +6,13 @@ from PIL import Image, ImageOps
 DECISION_BASE = "http://localhost:9931/v1"
 
 LABELS = {
-    "ROOM" : "An indoor room.",
-    "OPEN" : "An outdoor open space.",
-    "CORRIDOR" : "An indoor path",
-    "ROUTE": "An outdoor path",
-    "STAIRS" : "Stairs or a stairwell.",
-    "ELEVATOR" : "An elevator lobby with elevator doors or ",
-    #"OTHER": "Does not fit any of the listed categories"
+    "ROOM" : "An indoor room",
+    "OPEN" : "An outdoor open space",
+    "CORRIDOR" : "An hallway or corridor with walls",
+    "PATH": "An outdoor road or path",
+    "STAIRS" : "Stairs or steps",
+    "ELEVATOR" : "An elevator lobby with elevator doors or buttons",
+    "OTHER": "Does not fit any of the listed categories"
 
 }
 

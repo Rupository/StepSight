@@ -2,6 +2,7 @@ from setup import initialize, take_snapshot, read_aloud, read_pressure
 from inference import get_label
 
 z_changing = False
+global label_prev
 label_prev = ""
 p_curr = read_pressure()
 p_prev = p_curr
@@ -32,7 +33,6 @@ def stepsight_flow():
     
     label_prev = label
 
-    
 
 if __name__ == "__main__":
     initialize()

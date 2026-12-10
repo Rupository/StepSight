@@ -1,29 +1,33 @@
 from setup import initialize, take_snapshot, read_aloud, read_pressure
 from inference import get_label
 
-z_changing = False
-label_prev = "OTHER"
-p_curr = read_pressure()
-p_prev = p_curr
+messages = {
+    'STAIRS':    "Stairs lie ahead. Please mind your step.",
+    'LIFT':      "You're in front of an elevator, mind the doors before entering.",
+    'OPEN':      "You're in an outdoor space.",
+    'ROOM':      "You're inside a room.",
+    'CORRIDOR':  "You're inside a corridor.",
+    'PATH':      "You're on a path.",
+    'CLASSROOM': "You are inside a classroom.",
+    'BATHROOM':  "You are inside a bathroom.",
+    'WALL':      "You are facing a wall.",
+    'DOOR':      "You are at a door.",
+}
 
+label_prev = ''
 
 def stepsight_flow():
-    global label_prev, z_changing
 
     take_snapshot()
     label = get_label()
-    print(label, label_prev)
 
-    if label == label_prev and not z_changing:
-        pass
-    elif label == 'STAIRS' and not z_changing:
-        read_aloud("You're at the stairs. Please mind your step.")
-    elif label == 'LIFT' and not z_changing:
-        read_aloud("You're in front of the lift. Please mind your step.")
-    elif label == 'STAIRS' and z_changing:
-            read_aloud("You're going down the stairs.")
-    elif label == 'LIFT' and z_changing:
-        read_aloud("You're going down the stairs.")
+    if label == label_prev:
+        return
+    
+    if label == 'STAIRS':
+        read_aloud("Stairs lie ahead. Please mind your step.")
+    elif label == 'LIFT':
+        read_aloud("You're in front of an elevator, mind the doors before entering.")
     elif label == 'OPEN':
         read_aloud("You're in an outdoor space.")
     elif label == 'ROOM':
@@ -34,21 +38,17 @@ def stepsight_flow():
         read_aloud("You're on a path.")
     elif label == 'CLASSROOM':
         read_aloud("You are inside a classroom.")
-    
-    label_prev = label
+    elif label == 'BATHROOM':
+        read_aloud("You are inside a bathroom.")
+    elif label == 'WALL':
+        read_aloud("You are facing a wall.")
+    elif label == 'DOOR':
+        read_aloud("You are at a door.")
 
+    label_prev = label
+    
 
 if __name__ == "__main__":
     initialize()
     while True:
-        p_curr = read_pressure()
-
-        delta_p = abs(p_curr - p_prev)
-
-        if delta_p > 5:
-            z_changing = True
-        else:
-            z_changing = False
-
         stepsight_flow()
-        p_prev = p_curr

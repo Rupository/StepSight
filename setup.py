@@ -44,9 +44,11 @@ def read_pressure():
     data = json.loads(result.stdout)
     return float(data["lps22hh Pressure Sensor Non-wakeup"]["values"][0])
 
-def vibrate():
+def vibrate_beep():
     for _ in range(3):
-        subprocess.run(['termux-vibrate', '-d', '600'])
+        subprocess.Popen(['termux-vibrate', '-d', '600'])
+    for _ in range(3):
+        subprocess.Popen(['termux-media-player', 'play', 'beep.mp3'])
 
 def take_snapshot():
     subprocess.run(['termux-camera-photo', '-c', '0', 'curr_snap.jpeg'])

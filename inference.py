@@ -6,14 +6,16 @@ from PIL import Image, ImageOps
 DECISION_BASE = "http://localhost:9931/v1"
 
 LABELS = {
-    "ROOM" : "An closed indoor space enclosed by walls",
-    "OPEN" : "An outdoor space with buildings, trees and skies",
-    "CORRIDOR" : "An hallway or corridor with walls on both sides",
-    "PATH": "An outdoor road or path",
-    "STAIRS" : "A set of one or more distinct steps",
-    "LIFT" : "An elevator or lift lobby with buttons or silver doors",
-    "OTHER": "Hazy or unable to choose"
-
+    "ROOM"      : "An closed indoor space enclosed by walls",
+    "OPEN"      : "An outdoor space with buildings, trees or skies",
+    "CORRIDOR"  : "An hallway or corridor with walls on both sides",
+    "PATH"      : "An outdoor road or path",
+    "STAIRS"    : "A set of one or more distinct steps",
+    "LIFT"      : "An elevator or lift lobby with buttons or automatic doors",
+    "BATHROOM"  : "A bathroom with one or more sinks, toilet stalls or shower stalls",
+    "WALL"      : "A large solid wall.",
+    "DOOR"      : "A door that may be open or closed.",
+    "OTHER"     : "Hazy or unable to discern"
 }
 
 def get_label():

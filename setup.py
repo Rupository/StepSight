@@ -47,6 +47,7 @@ def read_pressure():
 def notify_proximity():
     for _ in range(3):
         subprocess.run(['termux-vibrate', '-d', '600'])
+        time.sleep(0.1)
     read_aloud("Object in close proximity. Please step back")
 
 def take_snapshot():

@@ -23,8 +23,7 @@ def initialize():
     time.sleep(1)
 
     subprocess.Popen(
-        'llama serve -m SmolVLM-256M-Instruct-q4_0.gguf --mmproj SmolVLM-256M-Instruct-q8_0.mmproj --threads 4 --image-max-tokens 256 --port 9931',
-        #'llama serve -hf ggml-org/SmolVLM-500M-Instruct-GGUF:Q8_0 --threads 4 --image-max-tokens 1024 --port 9931',
+        'llama serve -m d1-omni-600M-Q8_0.gguf --mmproj mmproj-d1-omni-600M-Q8_0.gguf --threads 4 --image-max-tokens 256 -b 4096 -ub 4096 --port 9931',
         shell=True
     )
     while True:

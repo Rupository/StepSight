@@ -1,49 +1,32 @@
-import openai
-from PIL import Image
+from any_llm import decide
+from any_llm.types.decide import Choice
 from datauri import DataURI
 
-client = openai.OpenAI(base_url="http://localhost:9931/v1", api_key="no-key-required")
+DECISION_BASE = "http://localhost:9931/v1"
 
+LABELS = {
+    "ROOM" : "An indoor room.",
+    "OPEN" : "An outdoor, open space.",
+    "PATH" : "An indoor/outdoor path like a corridor or a road",
+    "STAIRS" : "Stairs or a stairwell leading up or down",
+    "ELEVATOR" : "An elevator lobby"
 
-def get_desc():
-    curr_snap_uri = str(DataURI.from_file('curr_snap.jpeg'))
-
-    completion = client.chat.completions.create(
-        model="local-model",
-        messages=[
-            {
-                "role": "user",
-                "content": [
-                    { "type": "image_url", "image_url": { "url": curr_snap_uri } },
-                    {"type": "text", "text": "In one short sentence, describe the environment captured in the image."},
-                ]
-            }
-        ],
-        temperature = 0,
-    )
-
-    output = completion.choices[0].message.content
-
-    return(output)
+}
 
 def get_label():
-    curr_snap_uri = str(DataURI.from_file('curr_snap.jpeg'))
-    #curr_snap_img = Image.open('curr_snap.jpeg')
+    uri = str(DataURI.from_file("curr_snap.jpeg"))
 
-    completion = client.chat.completions.create(
-        model="local-model",
-        messages=[
-            {
-                "role": "user",
-                "content": [
-                    { "type": "image_url", "image_url": { "url": curr_snap_uri } },
-                    {"type": "text", "text": "Assign one of the following labels to the image: INDOOR, OUTDOOR, CORRIDOR, STAIRS, ELEVATOR_LOBBY"},
-                ]
-            }
-        ],
-        temperature = 0,
+    result = decide(
+        "llamacpp:d1-omni",
+        "Snapshot from a phone camera.",
+        {
+            "scene": Choice(
+                instructions="Assign one of these labels to the image.",
+                criteria=LABELS,
+            )
+        },
+        images=[uri],
+        api_base=DECISION_BASE,
     )
 
-    output = completion.choices[0].message.content
-
-    return(output)
+    return result.choices["scene"].choice

@@ -1,7 +1,7 @@
 from any_llm import decide
 from any_llm.types.decide import Choice
 from datauri import DataURI
-from PIL import Image
+from PIL import Image, ImageOps
 
 DECISION_BASE = "http://localhost:9931/v1"
 
@@ -18,6 +18,7 @@ LABELS = {
 
 def get_label():
     img = Image.open("curr_snap.jpeg")
+    img = ImageOps.exif_transpose(img)
     img.thumbnail((512, 512))
     img.save("curr_snap_small.jpeg", "JPEG", quality=80)
 

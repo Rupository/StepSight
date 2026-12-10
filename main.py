@@ -49,7 +49,7 @@ def stepsight_flow():
     
 
 if __name__ == "__main__":
-    '''initialize()
-    while True:
+    initialize()
+    '''while True:
         stepsight_flow()'''
     notify_proximity()

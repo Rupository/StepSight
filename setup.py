@@ -1,5 +1,6 @@
 import os
 import time
+import json
 import subprocess
 import urllib.request
 
@@ -33,16 +34,24 @@ def initialize():
         except Exception:
             time.sleep(1)
 
-    read_description("Setup Complete.")
+    read_aloud("Setup Complete.")
+
+def read_pressure():
+    result = subprocess.run(
+        ["termux-sensor", "-s", "lps22hh", "-n", "1"],
+        capture_output=True, text=True
+    )
+    data = json.loads(result.stdout)
+    return float(data["lps22hh Pressure Sensor Non-wakeup"]["values"][0])
 
 def take_snapshot():
-    subprocess.run(['cp', 'curr_snap.jpeg', 'prev_snap.jpeg'])
+    subprocess.run(['cp', 'curr_snap.jpeg'])
     subprocess.run(['termux-camera-photo', '-c', '0', 'curr_snap.jpeg'])
     print()
     print("Took snapshot.")
 
-def read_description(desc:str):
+def read_aloud(text:str):
     with open(TTS_file, 'w') as f:
-        f.write(desc + '\n')
+        f.write(text + '\n')
     print()
-    print(desc)
+    print(text)

@@ -19,7 +19,7 @@ LABELS = {
 def get_label():
     img = Image.open("curr_snap.jpeg")
     img = ImageOps.exif_transpose(img)
-    img.thumbnail((512, 512))
+    img.thumbnail((512, 384))
     img.save("curr_snap_small.jpeg", "JPEG", quality=80)
 
     uri = str(DataURI.from_file("curr_snap_small.jpeg"))

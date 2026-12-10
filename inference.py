@@ -7,12 +7,12 @@ DECISION_BASE = "http://localhost:9931/v1"
 
 LABELS = {
     "ROOM" : "An indoor room",
-    "OPEN" : "An outdoor open space",
+    "OPEN" : "An outdoor space with buildings and trees",
     "CORRIDOR" : "An hallway or corridor with walls",
     "PATH": "An outdoor road or path",
     "STAIRS" : "Stairs or steps",
     "LIFT" : "An elevator or lift lobby with buttons or silver doors",
-    "CLASSROOM": "The interior of a classroom.",
+    "CLASSROOM": "A classroom with chairs and a board",
     "OTHER": "Does not fit any of the listed categories"
 
 }

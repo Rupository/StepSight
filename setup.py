@@ -44,13 +44,10 @@ def read_pressure():
     data = json.loads(result.stdout)
     return float(data["lps22hh Pressure Sensor Non-wakeup"]["values"][0])
 
-def vibrate_beep():
+def notify_proximity():
     for _ in range(3):
-        vib = subprocess.Popen(['termux-vibrate', '-d', '1000'])
-        snd = subprocess.Popen(['termux-media-player', 'play', 'beep.mp3'])
-        vib.wait()
-        snd.wait()
-        time.sleep(0.2)
+        subprocess.run(['termux-vibrate', '-d', '600'])
+    read_aloud("Object in close proximity. Please step back")
 
 def take_snapshot():
     subprocess.run(['termux-camera-photo', '-c', '0', 'curr_snap.jpeg'])

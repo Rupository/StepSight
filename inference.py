@@ -12,6 +12,7 @@ LABELS = {
     "PATH": "An outdoor road or path",
     "STAIRS" : "Stairs or steps",
     "LIFT" : "An elevator or lift lobby with buttons or silver doors",
+    "CLASSROOM": "The interior of a classroom.",
     "OTHER": "Does not fit any of the listed categories"
 
 }

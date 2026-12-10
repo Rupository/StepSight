@@ -2,7 +2,7 @@ from setup import initialize, take_snapshot, read_aloud, read_pressure
 from inference import get_label
 
 z_changing = False
-label_prev = "OTHER"
+label_prev = "LALALA"
 p_curr = read_pressure()
 p_prev = p_curr
 
@@ -32,6 +32,8 @@ def stepsight_flow():
         read_aloud("You're inside a corridor.")
     elif label == 'PATH':
         read_aloud("You're on a path.")
+    elif label == 'CLASSROOM':
+        read_aloud("You are inside a classroom.")
     
     label_prev = label
 

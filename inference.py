@@ -7,7 +7,6 @@ client = openai.OpenAI(base_url="http://localhost:9931/v1", api_key="no-key-requ
 
 def get_desc():
     curr_snap_uri = str(DataURI.from_file('curr_snap.jpeg'))
-    #curr_snap_img = Image.open('curr_snap.jpeg')
 
     completion = client.chat.completions.create(
         model="local-model",

@@ -1,9 +1,9 @@
 from setup import initialize, take_snapshot, read_description 
-from inference import get_desc
+from inference import get_desc, get_label
 
 def stepsight_flow():
     take_snapshot()
-    desc = get_desc()
+    desc = get_label()
     if desc != 'No changes observed.':
         read_description(desc)
 

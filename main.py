@@ -1,5 +1,5 @@
 from setup import initialize, take_snapshot, read_description 
-from inference import get_desc, get_label
+from inference import get_label
 
 def stepsight_flow():
     take_snapshot()

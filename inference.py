@@ -15,7 +15,7 @@ LABELS = {
     "PATH" : "An indoor/outdoor path like a corridor or a road",
     "STAIRS" : "Stairs or a stairwell leading up or down",
     "ELEVATOR" : "An elevator lobby",
-    "OTHER": "Does not fit any of the listed categories"
+    #"OTHER": "Does not fit any of the listed categories"
 
 }
 

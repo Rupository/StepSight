@@ -2,7 +2,7 @@ from setup import initialize, take_snapshot, read_aloud, read_pressure
 from inference import get_label
 
 z_changing = False
-label_prev = ""
+label_prev = "OTHER"
 p_curr = read_pressure()
 p_prev = p_curr
 
@@ -12,6 +12,7 @@ def stepsight_flow():
 
     take_snapshot()
     label = get_label()
+    print(label, label_prev)
 
     if label == label_prev and not z_changing:
         pass

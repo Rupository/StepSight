@@ -7,10 +7,11 @@ DECISION_BASE = "http://localhost:9931/v1"
 
 LABELS = {
     "ROOM" : "An indoor room.",
-    "OPEN" : "An outdoor, open space.",
-    "PATH" : "An indoor/outdoor path like a corridor or a road",
-    "STAIRS" : "Stairs or a stairwell leading up or down",
-    "ELEVATOR" : "An elevator lobby",
+    "OPEN" : "An outdoor open space.",
+    "CORRIDOR" : "An indoor path",
+    "ROUTE": "An outdoor path",
+    "STAIRS" : "Stairs or a stairwell.",
+    "ELEVATOR" : "An elevator lobby with elevator doors or ",
     #"OTHER": "Does not fit any of the listed categories"
 
 }

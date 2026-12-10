@@ -23,7 +23,7 @@ def initialize():
     time.sleep(1)
 
     subprocess.Popen(
-        'llama serve -m d1-omni-600M-Q8_0.gguf --mmproj mmproj-d1-omni-600M-Q8_0.gguf --threads 4 --image-max-tokens 256 -b 4096 -ub 4096 --port 9931',
+        'llama serve -m d1-omni-600M-Q8_0.gguf --mmproj mmproj-d1-omni-600M-Q8_0.gguf --threads 4 --image-max-tokens 512 -b 4096 -ub 4096 --port 9931',
         shell=True
     )
     while True:

@@ -16,7 +16,7 @@ LABELS = {
     "CORRIDOR"  : "An hallway or corridor with walls on both sides",
     "PATH"      : "An outdoor road or path",
     "STAIRS"    : "A set of one or more distinct steps",
-    "LIFT"      : "An elevator or lift lobby with buttons or automatic doors",
+    "LIFT"      : "An elevator or lift with silver doors and possibly buttons on the side",
     "BATHROOM"  : "A bathroom with one or more sinks, toilet stalls or shower stalls",
     "WALL"      : "A large solid wall that lies directly ahead",
     "DOOR"      : "A door that may be open or closed that lies directly ahead",

@@ -58,6 +58,7 @@ def read_stepcount():
         )
     data = json.loads(result.stdout)
 
+    print(data)
     stepcount = int(data["step_counter Non-wakeup"]["values"][0])
     return stepcount
 

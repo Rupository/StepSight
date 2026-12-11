@@ -1,7 +1,7 @@
 from setup import initialize, take_snapshot, read_aloud, get_approx_height, notify_proximity, in_motion, read_stepcount
 from inference import get_label, get_depth_center
 
-messages = {
+message_map = {
     'STAIRS':    "Stairs lie ahead. Please mind your step.",
     'LIFT':      "You're in front of an elevator, mind the doors before entering.",
     'OPEN':      "You're in an outdoor space.",
@@ -15,57 +15,59 @@ messages = {
 }
 
 label_prev = ''
+in_motion_prev = in_motion()
 stepcount_prev = read_stepcount()
 stair_stepcount_checkpoint = read_stepcount()
-height_prev = 0 # height in metres
+height_prev = get_approx_height()
 nearest_threshold = 1.5 # m
 
 def track_environment():
-
+    global stair_stepcount_checkpoint
     global label_prev
-    label = get_label()
+
+    label_curr = get_label()
     
-    if label == 'STAIRS':
+    if label_curr == 'STAIRS':
         read_aloud("Stairs lie ahead. Please mind your step.")
-        if label != label_prev:
+        if label_curr != label_prev:
             stair_stepcount_checkpoint = read_stepcount()
-        elif label == label_prev and in_motion():
-            curr_stepcount = read_stepcount()
-            delta = curr_stepcount - stair_stepcount_checkpoint
-            read_aloud(f"{delta} steps taken.")
+        elif label_curr == label_prev and in_motion():
+            stepcount_curr = read_stepcount()
+            delta = stepcount_curr - stair_stepcount_checkpoint
+            read_aloud(f"{delta} steps taken on stairs.")
 
-    if label == label_prev:
+    if label_curr == label_prev:
         return
-    elif label == 'LIFT':
-        read_aloud("You're in front of an elevator, mind the doors before entering.")
-    elif label == 'OPEN':
-        read_aloud("You're in an outdoor space.")
-    elif label == 'ROOM':
-        read_aloud("You're inside a room.")
-    elif label == 'CORRIDOR':
-        read_aloud("You're inside a corridor.")
-    elif label == 'PATH':
-        read_aloud("You're on a path.")
-    elif label == 'CLASSROOM':
-        read_aloud("You are inside a classroom.")
-    elif label == 'BATHROOM':
-        read_aloud("You are inside a bathroom.")
-    elif label == 'WALL':
-        read_aloud("You are facing a wall.")
-    elif label == 'DOOR':
-        read_aloud("You are at a door.")
-
-    label_prev = label
+    
+    read_aloud(message_map[label_curr])
+    label_prev = label_curr
 
 def track_nearby():
     nearest = get_depth_center()
     print(nearest)
     if nearest <= nearest_threshold:
-        notify_proximity()        
+        notify_proximity()   
     
 if __name__ == "__main__":
     initialize()
+
     while True:
+        in_motion_curr = in_motion()
+        height_curr = get_approx_height()
+
+        if not in_motion_curr:
+            if in_motion_prev:
+                stepcount_curr = read_stepcount()
+                delta = stepcount_curr - stepcount_prev
+                read_aloud(f"You moved {delta} steps.")
+
+        if abs(height_curr-height_prev) >= 4:
+            read_aloud("You have changed floors.")
+
+        in_motion_prev = in_motion_curr
+        stepcount_prev = stepcount_curr
+        height_prev = height_curr
+        
         take_snapshot()
         track_nearby()
         track_environment()

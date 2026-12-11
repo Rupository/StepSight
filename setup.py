@@ -3,6 +3,15 @@ import time
 import json
 import subprocess
 import urllib.request
+import numpy as np
+from scipy.spatial.transform import Rotation
+from compassheadinglib import Compass
+
+def upright_direction(x, y, z, w):
+    rot = Rotation.from_quat([x, y, z, w])            # Android order (x,y,z,w); auto-normalized
+    back = rot.apply([0.0, 0.0, -1.0], inverse=True)   # rear-camera axis -> world ENU
+    bearing = np.degrees(np.arctan2(back[0], back[1])) % 360.0   # 0=N, 90=E
+    return Compass.findHeading(float(bearing), order=2).name
 
 TTS_file = os.path.expanduser("~/.tts")
 
@@ -58,7 +67,6 @@ def read_stepcount():
         )
     data = json.loads(result.stdout)
 
-    print(data)
     stepcount = int(data["step_counter  Non-wakeup"]["values"][0])
     return stepcount
 

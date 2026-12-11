@@ -1,5 +1,5 @@
 from setup import initialize, take_snapshot, read_aloud, read_pressure, notify_proximity
-from inference import get_label
+from inference import get_label, get_depth_center
 
 messages = {
     'STAIRS':    "Stairs lie ahead. Please mind your step.",
@@ -16,9 +16,7 @@ messages = {
 
 label_prev = ''
 
-def stepsight_flow():
-
-    take_snapshot()
+def track_environment():
     label = get_label()
 
     if label == label_prev:
@@ -46,10 +44,17 @@ def stepsight_flow():
         read_aloud("You are at a door.")
 
     label_prev = label
-    
 
+def track_nearby():
+    nearest = get_depth_center()
+    if nearest > 0.2:
+        notify_proximity()
+    
 if __name__ == "__main__":
     initialize()
-    '''while True:
-        stepsight_flow()'''
-    notify_proximity()
+    while True:
+        take_snapshot()
+        print(get_depth_center)
+        #notify_proximity()
+        #track_environment()
+    

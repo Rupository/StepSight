@@ -43,7 +43,7 @@ def get_approx_height():
     )
     data = json.loads(result.stdout)
 
-    p = float(data["lps22hh Pressure Sensor Non-wakeup"]["values"][0])
+    p = float(data["lps22hh Pressure Sensor  Non-wakeup"]["values"][0])
     p0 = 1013.25
 
     h_ft = 145366.45 * (1 - pow((p/p0), 0.190284))
@@ -59,7 +59,7 @@ def read_stepcount():
     data = json.loads(result.stdout)
 
     print(data)
-    stepcount = int(data["step_counter Non-wakeup"]["values"][0])
+    stepcount = int(data["step_counter  Non-wakeup"]["values"][0])
     return stepcount
 
 def in_motion():

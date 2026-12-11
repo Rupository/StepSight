@@ -21,6 +21,8 @@ height_prev = 0
 nearest_threshold = 1.5 # m
 
 def track_environment():
+    
+    global label_prev
     label = get_label()
     
     if label == 'STAIRS':

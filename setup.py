@@ -36,13 +36,41 @@ def initialize():
 
     read_aloud("Setup Complete.")
 
-def read_pressure():
+def approx_height():
     result = subprocess.run(
         ["termux-sensor", "-s", "lps22hh", "-n", "1"],
         capture_output=True, text=True
     )
     data = json.loads(result.stdout)
-    return float(data["lps22hh Pressure Sensor Non-wakeup"]["values"][0])
+
+    p = float(data["lps22hh Pressure Sensor Non-wakeup"]["values"][0])
+    p0 = 1013.25
+
+    h_ft = 145366.45 * (1 - pow((p/p0), 0.190284))
+    h_m =  0.3048 * h_ft
+
+    return h_m
+
+def read_stepcount():
+    result = subprocess.run(
+            ["termux-sensor", "-s", "step_counter", "-n", "1"],
+            capture_output=True, text=True
+        )
+    data = json.loads(result.stdout)
+
+    stepcount = int(data["lps22hh Pressure Sensor Non-wakeup"]["values"][0])
+    return stepcount
+
+def in_motion():
+    result = subprocess.run(
+                ["termux-sensor", "-s", "step_detector", "-n", "1"],
+                capture_output=True, text=True
+            )
+    data = json.loads(result.stdout)
+    if data:
+        return True
+    else:
+        return False
 
 def notify_proximity():
     for _ in range(3):

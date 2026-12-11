@@ -1,4 +1,4 @@
-from setup import initialize, take_snapshot, read_aloud, read_pressure, notify_proximity
+from setup import initialize, take_snapshot, read_aloud, approx_height, notify_proximity, in_motion, read_stepcount
 from inference import get_label, get_depth_center
 
 messages = {
@@ -15,17 +15,25 @@ messages = {
 }
 
 label_prev = ''
+stair_stepcount_checkpoint = 0
+height_prev = 0
 
 nearest_threshold = 1.5 # m
 
 def track_environment():
     label = get_label()
-
-    if label == label_prev:
-        return
     
     if label == 'STAIRS':
         read_aloud("Stairs lie ahead. Please mind your step.")
+        if label != label_prev:
+            stair_stepcount_checkpoint = read_stepcount()
+        elif label == label_prev and in_motion():
+            curr_stepcount = read_stepcount()
+            delta = curr_stepcount - stair_stepcount_checkpoint
+            read_aloud(f"{delta} steps taken.")
+
+    if label == label_prev:
+        return
     elif label == 'LIFT':
         read_aloud("You're in front of an elevator, mind the doors before entering.")
     elif label == 'OPEN':
@@ -49,7 +57,8 @@ def track_environment():
 
 def track_nearby():
     nearest = get_depth_center()
-    if nearest <= nearest_threshold:
+    print(nearest)
+    if nearest >= nearest_threshold:
         notify_proximity()
     
 if __name__ == "__main__":
@@ -57,5 +66,5 @@ if __name__ == "__main__":
     while True:
         take_snapshot()
         track_nearby()
-        #track_environment()
+        track_environment()
     

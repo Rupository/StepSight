@@ -18,8 +18,8 @@ LABELS = {
     "STAIRS"    : "A set of one or more distinct steps",
     "LIFT"      : "An elevator or lift lobby with buttons or automatic doors",
     "BATHROOM"  : "A bathroom with one or more sinks, toilet stalls or shower stalls",
-    "WALL"      : "A large solid wall.",
-    "DOOR"      : "A door that may be open or closed.",
+    "WALL"      : "A large solid wall that lies directly ahead",
+    "DOOR"      : "A door that may be open or closed that lies directly ahead",
     "OTHER"     : "Hazy or unable to discern"
 }
 

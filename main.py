@@ -16,7 +16,7 @@ messages = {
 
 label_prev = ''
 
-nearest_threshold = 0.2 # m
+nearest_threshold = 1.5 # m
 
 def track_environment():
     label = get_label()
@@ -56,7 +56,6 @@ if __name__ == "__main__":
     initialize()
     while True:
         take_snapshot()
-        print(get_depth_center())
-        #notify_proximity()
+        #track_nearby()
         #track_environment()
     

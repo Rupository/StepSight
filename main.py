@@ -39,7 +39,7 @@ def track_environment():
     if label_curr == label_prev:
         return
     
-    read_aloud(message_map[label_curr])
+    if label_curr != 'OTHER': read_aloud(message_map[label_curr])
     label_prev = label_curr
 
 def track_nearby():

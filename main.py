@@ -1,3 +1,5 @@
+import time
+import threading
 from setup import initialize, take_snapshot, read_aloud, get_approx_height, notify_proximity, in_motion, read_stepcount, get_direction
 from inference import get_label, get_depth_center
 
@@ -47,10 +49,22 @@ def track_nearby():
     nearest = get_depth_center()
     print(nearest)
     if nearest <= nearest_threshold:
-        notify_proximity()   
+        notify_proximity() 
+
+def environment_worker():
+    while True:
+        try:
+            track_environment()   # opens curr_snap.jpeg whenever it's ready
+        except Exception as e:
+            print("env:", e)      # truncated-decode / crash containment
+        time.sleep(0.1)
+
     
 if __name__ == "__main__":
     initialize()
+
+    take_snapshot()
+    threading.Thread(target=environment_worker, daemon=True).start()
 
     while True:
         in_motion_curr = in_motion()
@@ -77,5 +91,4 @@ if __name__ == "__main__":
         
         take_snapshot()
         track_nearby()
-        track_environment()
     

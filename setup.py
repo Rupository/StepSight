@@ -99,7 +99,8 @@ def notify_proximity():
         time.sleep(0.8)
 
 def take_snapshot():
-    subprocess.run(['termux-camera-photo', '-c', '0', 'curr_snap.jpeg'])
+    subprocess.run(['termux-camera-photo', '-c', '0', 'temp_curr_snap.jpeg'])
+    os.replace('temp_curr_snap.jpeg', 'curr_snap.jpeg') # atomic operation
     print()
     print("Took snapshot.")
 

@@ -56,6 +56,6 @@ if __name__ == "__main__":
     initialize()
     while True:
         take_snapshot()
-        #track_nearby()
+        track_nearby()
         #track_environment()
     

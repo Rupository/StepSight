@@ -48,7 +48,6 @@ def notify_proximity():
     for _ in range(3):
         subprocess.run(['termux-vibrate', '-d', '600'])
         time.sleep(0.8)
-    read_aloud("Object in close proximity. Please step back")
 
 def take_snapshot():
     subprocess.run(['termux-camera-photo', '-c', '0', 'curr_snap.jpeg'])

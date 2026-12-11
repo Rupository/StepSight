@@ -7,7 +7,19 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 from compassheadinglib import Compass
 
-def upright_direction(x, y, z, w):
+# [AI Assisted, verify]
+def get_direction():
+    result = subprocess.run(
+                ["termux-sensor", "-s", "Rotation Vector", "-n", "1"],
+                capture_output=True, text=True
+            )
+    data = json.loads(result.stdout)
+
+    x = float(data["Rotation Vector  Non-wakeup"]["values"][0])
+    y = float(data["Rotation Vector  Non-wakeup"]["values"][1])
+    z = float(data["Rotation Vector  Non-wakeup"]["values"][2])
+    w = float(data["Rotation Vector  Non-wakeup"]["values"][3])
+
     rot = Rotation.from_quat([x, y, z, w])            # Android order (x,y,z,w); auto-normalized
     back = rot.apply([0.0, 0.0, -1.0], inverse=True)   # rear-camera axis -> world ENU
     bearing = np.degrees(np.arctan2(back[0], back[1])) % 360.0   # 0=N, 90=E

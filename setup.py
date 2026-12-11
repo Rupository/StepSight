@@ -52,8 +52,7 @@ def get_approx_height():
     )
     data = json.loads(result.stdout)
 
-    print(data)
-    p = float(data["lps22hh Pressure Sensor  Non-wakeup"]["values"][0])
+    p = float(data["lps22hh Pressure Sensor Non-wakeup"]["values"][0])
     p0 = 1013.25
 
     h_ft = 145366.45 * (1 - pow((p/p0), 0.190284))

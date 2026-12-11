@@ -36,7 +36,7 @@ def initialize():
 
     read_aloud("Setup Complete.")
 
-def approx_height():
+def get_approx_height():
     result = subprocess.run(
         ["termux-sensor", "-s", "lps22hh", "-n", "1"],
         capture_output=True, text=True

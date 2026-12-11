@@ -1,4 +1,4 @@
-from setup import initialize, take_snapshot, read_aloud, approx_height, notify_proximity, in_motion, read_stepcount
+from setup import initialize, take_snapshot, read_aloud, get_approx_height, notify_proximity, in_motion, read_stepcount
 from inference import get_label, get_depth_center
 
 messages = {
@@ -15,13 +15,13 @@ messages = {
 }
 
 label_prev = ''
-stair_stepcount_checkpoint = 0
-height_prev = 0
-
+stepcount_prev = read_stepcount()
+stair_stepcount_checkpoint = read_stepcount()
+height_prev = 0 # height in metres
 nearest_threshold = 1.5 # m
 
 def track_environment():
-    
+
     global label_prev
     label = get_label()
     
@@ -60,8 +60,8 @@ def track_environment():
 def track_nearby():
     nearest = get_depth_center()
     print(nearest)
-    if nearest >= nearest_threshold:
-        notify_proximity()
+    if nearest <= nearest_threshold:
+        notify_proximity()        
     
 if __name__ == "__main__":
     initialize()

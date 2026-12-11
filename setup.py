@@ -58,7 +58,7 @@ def read_stepcount():
         )
     data = json.loads(result.stdout)
 
-    stepcount = int(data["lps22hh Pressure Sensor Non-wakeup"]["values"][0])
+    stepcount = int(data["step_counter Non-wakeup"]["values"][0])
     return stepcount
 
 def in_motion():

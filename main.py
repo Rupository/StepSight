@@ -54,10 +54,10 @@ if __name__ == "__main__":
     while True:
         in_motion_curr = in_motion()
         height_curr = get_approx_height()
+        stepcount_curr = read_stepcount()
 
         if not in_motion_curr:
             if in_motion_prev:
-                stepcount_curr = read_stepcount()
                 delta = stepcount_curr - stepcount_prev
                 read_aloud(f"You moved {delta} steps.")
 

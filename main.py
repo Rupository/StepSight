@@ -49,7 +49,7 @@ def track_environment():
 
 def track_nearby():
     nearest = get_depth_center()
-    if nearest > nearest_threshold:
+    if nearest <= nearest_threshold:
         notify_proximity()
     
 if __name__ == "__main__":
